@@ -15,7 +15,7 @@ interface GithubProps {
   username: string;
 }
 
-const GITHUB_COLORS = ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"];
+const GITHUB_COLORS = ["var(--gh-0)", "var(--gh-1)", "var(--gh-2)", "var(--gh-3)", "var(--gh-4)"];
 
 // Seeded random number generator so useMemo returns consistent results
 const mulberry32 = (a: number) => {
@@ -89,7 +89,7 @@ function Github({ username }: GithubProps) {
         grid.push(
           <div
             key={`${c}-${r}`}
-            className="w-[12px] h-[12px] rounded-[3px]"
+            className="w-3 h-3 rounded-[3px]"
             style={{ backgroundColor: GITHUB_COLORS[level] }}
           />,
         );
@@ -109,7 +109,7 @@ function Github({ username }: GithubProps) {
         href={`https://github.com/${username}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="font-semibold underline decoration-transparent hover:decoration-black dark:hover:decoration-white transition-colors duration-300"
+        className="font-semibold underline decoration-transparent hover:decoration-ink transition-colors duration-300"
       >
         GitHub
       </a>
@@ -123,13 +123,13 @@ function Github({ username }: GithubProps) {
           <div
             className={`absolute z-50 w-[320px] pb-2 bottom-full font-normal text-left cursor-crosshair transition-all duration-200 ${positionClass}`}
           >
-            <div className="bg-white dark:bg-neutral-800 border border-gray-100 dark:border-neutral-700 rounded-[20px] shadow-[0_8px_30px_rgb(0,0,0,0.12)] overflow-hidden">
+            <div className="bg-card border border-hairline rounded-[20px] shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.6)] overflow-hidden">
               {loading ? (
-                <div className="flex justify-center items-center h-[160px]">
-                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-gray-900 dark:border-white"></div>
+                <div className="flex justify-center items-center h-40">
+                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-ink"></div>
                 </div>
               ) : !userData || !userData.login ? (
-                <div className="text-center text-sm text-gray-500 dark:text-gray-400 py-6">
+                <div className="text-center text-sm text-muted py-6">
                   User not found
                 </div>
               ) : (
@@ -143,7 +143,7 @@ function Github({ username }: GithubProps) {
                         "radial-gradient(ellipse at 50% 50%, black 50%, transparent 90%)",
                     }}
                   >
-                    <div className="grid grid-rows-7 grid-flow-col gap-[4px] auto-cols-max">
+                    <div className="grid grid-rows-7 grid-flow-col gap-1 auto-cols-max">
                       {contributionGrid}
                     </div>
                   </div>
@@ -152,14 +152,14 @@ function Github({ username }: GithubProps) {
                     <img
                       src={userData.avatar_url}
                       alt={userData.login}
-                      className="w-12 h-12 rounded-full border border-gray-100 dark:border-neutral-700 shadow-sm"
+                      className="w-12 h-12 rounded-full border border-hairline shadow-sm"
                     />
                     <div className="flex flex-col overflow-hidden leading-tight">
-                      <span className="text-[16px] font-bold text-gray-900 dark:text-white mt-1">
+                      <span className="text-[16px] font-bold text-ink mt-1">
                         @{userData.login}
                       </span>
                       {userData.bio && (
-                        <span className="text-[14px] text-gray-500 dark:text-gray-400 truncate mt-1.5">
+                        <span className="text-[14px] text-muted truncate mt-1.5">
                           {userData.bio}
                         </span>
                       )}

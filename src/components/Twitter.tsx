@@ -20,12 +20,12 @@ function Twitter({ username }: { username?: string }) {
             strokeWidth="5"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="[stroke-dasharray:200] [stroke-dashoffset:200] group-hover:[stroke-dashoffset:0] transition-all duration-[400ms] ease-out"
+            className="[stroke-dasharray:200] [stroke-dashoffset:200] group-hover:[stroke-dashoffset:0] transition-all duration-400 ease-out"
           />
         </svg>
       </span>
       {/* The X Logo */}
-      <span className="absolute -top-3 -right-3 text-lg opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 -translate-x-2 group-hover:translate-y-0 group-hover:translate-x-0 text-black dark:text-white z-10 w-auto h-auto">
+      <span className="absolute -top-3 -right-3 text-lg opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 -translate-x-2 group-hover:translate-y-0 group-hover:translate-x-0 text-ink z-10 w-auto h-auto">
         𝕏
       </span>
     </a>
