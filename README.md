@@ -1,3 +1,3 @@
-# [Ritesh Gharat's Portfolio](https://riteshgharat.github.io/)
+# riteshgharat.me
 
-Welcome to my personal portfolio website! A sleek, terminal-inspired showcase of my projects, skills, and experiences, enhanced with dynamic Matrix-style animations.
+A sleek, modern personal portfolio and profile web application built with React, TypeScript, and Vite.

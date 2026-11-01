@@ -1,91 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <meta name="description" content="Personal Portfolio Website" />
-    <meta
-      name="keywords"
-      content="HTML, CSS, JavaScript, Portfolio, Website, Ritesh Gharat, GitHub"
-    />
-    <meta name="author" content="Ritesh Gharat" />
-    <title>Ritesh Gharat</title>
-    <link rel="stylesheet" href="css/style.css" />
-    <!--favickn & manifest json-->
-    <link
-      rel="shortcut icon"
-      type="image/x-icon"
-      href="assets/icons/favicon.ico"
-    />
-    <link rel="manifest" href="manifest.json" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f6f1" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0f10" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>Ritesh Gharat — Software Engineer</title>
+    <!--seo-->
+    <script type="text/javascript">
+      // Single Page Apps for GitHub Pages
+      // https://github.com/rafgraph/spa-github-pages
+      // This script checks to see if a redirect is present in the query string,
+      // converts it back into the correct url and adds it to the
+      // browser's history using window.history.replaceState(...),
+      // which will cause the browser to only display the correct
+      // url without actually reloading the page, as it is a single page app.
+      (function (l) {
+        if (l.search[1] === "p" && l.search[2] === "=") {
+          var decoded = l.search
+            .slice(1)
+            .split("&")
+            .map(function (s) {
+              return s.replace(/~and~/g, "&");
+            })
+            .join("?")
+            .slice(2);
+          window.history.replaceState(
+            null,
+            null,
+            l.pathname.slice(0, -1) + decoded + l.hash,
+          );
+        }
+      })(window.location);
+    </script>
   </head>
   <body>
-    <canvas class="matrix-bg" id="matrix"></canvas>
-
-    <div class="terminal">
-      <header>
-        <div class="terminal-prompt">whoami</div>
-        <h1>Ritesh Gharat</h1>
-        <p>Full Stack Developer | Open Source Contributor | Linux Enthusiast</p>
-      </header>
-
-      <section class="section">
-        <div class="terminal-prompt">cat about.txt</div>
-        <p>
-          I build elegant solutions to complex problems using JavaScript and
-          Python. I am passionate about learning new technologies and
-          contributing to open source projects.
-        </p>
-      </section>
-
-      <section class="section">
-        <div class="terminal-prompt">ls projects/</div>
-        <div class="projects">
-          <div class="project">
-            <h3>
-              <a href="https://github.com/riteshgharat/synapse" target="_blank"
-                >Synapse AI</a
-              >
-            </h3>
-            <p>
-              Synapse AI is an innovative web application designed to transform
-              personalized tutoring by leveraging the power of artificial
-              intelligence.
-            </p>
-            <p>Tech: React, Node.js, Firebase, Google Gemini</p>
-          </div>
-          <div class="project">
-            <h3><a href="https://github.com/riteshgharat/tig">T.I.G</a></h3>
-            <p>Lightweight, web-based Tax Invoice Generator</p>
-            <p>Tech: HTML, CSS, Javascript</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="terminal-prompt">cat skills.txt</div>
-        <p>Languages: Python, JavaScript, C, C++, JAVA</p>
-        <p>Tools: Linux, Postman, Git</p>
-        <p>Frameworks: React, Node.js</p>
-      </section>
-
-      <section class="section">
-        <div class="terminal-prompt">ls contact/</div>
-        <p>
-          <a href="mailto:riteshgharat05@gmail.com" target="_blank">Email</a>
-          |
-          <a href="https://github.com/riteshgharat" target="_blank">GitHub</a>
-          |
-          <a
-            href="https://www.linkedin.com/in/ritesh-g-69a0bb238"
-            target="_blank"
-            >LinkedIn</a
-          >
-        </p>
-      </section>
-    </div>
-    <script src="app.js"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
